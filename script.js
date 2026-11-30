@@ -299,7 +299,7 @@ importFile.addEventListener('change', () => {
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'n') {
     e.preventDefault();
-    newNoteBtn.click();   // твоя кнопка создания
+    newNoteBtn.click();   // кнопка создания
     editor.focus();       // автофокус в поле
   }
   if (e.ctrlKey && e.key === '/') {
