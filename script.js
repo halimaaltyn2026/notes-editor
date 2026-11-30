@@ -297,13 +297,15 @@ importFile.addEventListener('change', () => {
   importFile.value = ''; // сбрасываем выбор, чтобы можно было выбрать тот же файл ещё раз
 });
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'n') {
+  // Ctrl+Alt+N: новая заметка и сразу курсор в текст
+  if (e.ctrlKey && e.altKey && e.code === 'KeyN') {
     e.preventDefault();
-    newNoteBtn.click();   // кнопка создания
-    editor.focus();       // автофокус в поле
+    document.querySelector('.new-btn').click();
+    textarea.focus();
   }
-  if (e.ctrlKey && e.key === '/') {
+  // Ctrl+/: поиск
+  if (e.ctrlKey && e.code === 'Slash') {
     e.preventDefault();
-    searchInput.focus();
+    document.getElementById('search').focus();
   }
 });
