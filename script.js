@@ -296,6 +296,7 @@ importFile.addEventListener('change', () => {
   if (file) importNotes(file);
   importFile.value = ''; // сбрасываем выбор, чтобы можно было выбрать тот же файл ещё раз
 });
+
 document.addEventListener('keydown', (e) => {
   // Ctrl+Alt+N: новая заметка и сразу курсор в текст
   if (e.ctrlKey && e.altKey && e.code === 'KeyN') {
