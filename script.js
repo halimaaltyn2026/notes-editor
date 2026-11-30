@@ -296,3 +296,14 @@ importFile.addEventListener('change', () => {
   if (file) importNotes(file);
   importFile.value = ''; // сбрасываем выбор, чтобы можно было выбрать тот же файл ещё раз
 });
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'n') {
+    e.preventDefault();
+    newNoteBtn.click();   // твоя кнопка создания
+    editor.focus();       // автофокус в поле
+  }
+  if (e.ctrlKey && e.key === '/') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
