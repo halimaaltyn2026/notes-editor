@@ -305,7 +305,7 @@ document.addEventListener('keydown', (e) => {
     textarea.focus();
   }
   // Ctrl+/: поиск
-  if (e.ctrlKey && e.code === 'Slash') {
+  if (e.ctrlKey && (e.code === 'Slash' || e.key === '/' || e.key === '.')) {
     e.preventDefault();
     document.getElementById('search').focus();
   }
