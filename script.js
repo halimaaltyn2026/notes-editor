@@ -126,10 +126,22 @@ found.forEach(note => {
     highlight(li, titleOf(note), q);
     if (note.id === currentId) li.className = 'active'; // выделяем открытую заметку
     
-    li.onclick = () => { 
-      openNote(note.id); 
-      show('editor'); 
-    }; // по клику открываем
+    li.tabIndex = 0; // пункт теперь доступен с Tab
+
+const open = () => {
+  openNote(note.id);
+  show('editor');
+};
+
+li.onclick = open; // по клику открываем
+
+li.onkeydown = (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    open();
+    textarea.focus(); // после открытия сразу можно печатать
+  }
+};
     
     listEl.appendChild(li);
   });
