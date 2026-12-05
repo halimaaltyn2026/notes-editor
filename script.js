@@ -174,6 +174,8 @@ function deleteNote() {
   if (currentId === null) return;
   if (!confirm('Удалить эту заметку? Это нельзя отменить.')) return; // «Отмена» — ничего не делаем
   
+  const items = [...listEl.querySelectorAll('li[tabindex]')];
+  const index = items.findIndex(li => li.classList.contains('active'));
   notes = notes.filter(n => n.id !== currentId); // убираем заметку из списка
   save();
   currentId = null;
@@ -183,6 +185,10 @@ function deleteNote() {
   delBtn.disabled = true;
   render();
   show('list');
+  const left = listEl.querySelectorAll('li[tabindex]');
+  const target = left[Math.min(Math.max(index, 0), left.length - 1)]
+    || document.querySelector('.new-btn');
+  target.focus();
 }
 
 // Каждый раз, когда печатаем, обновляем текст заметки и сразу сохраняем
